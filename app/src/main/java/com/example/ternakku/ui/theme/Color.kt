@@ -2,10 +2,17 @@ package com.example.ternakku.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val HijauTua = Color(0xFF1B5E20)
+val Hijau = Color(0xFF2E7D32)
+val HijauMuda = Color(0xFFCDEBCF)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Cokelat = Color(0xFF6D4C41)
+val CokelatMuda = Color(0xFFF1E4DA)
+
+val Kuning = Color(0xFFF9A825)
+val KuningMuda = Color(0xFFFFF1C2)
+
+val Latar = Color(0xFFF4F8F1)
+val PermukaanVarian = Color(0xFFDDE5D8)
+val Garis = Color(0xFF727970)
+val GarisHalus = Color(0xFFCBD3C7)
