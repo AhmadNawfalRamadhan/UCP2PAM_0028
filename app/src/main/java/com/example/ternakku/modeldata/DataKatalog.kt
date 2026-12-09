@@ -4,6 +4,8 @@ package com.example.ternakku.modeldata
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.util.Locale
+import java.text.SimpleDateFormat
+import java.util.Date
 
 @Serializable
 data class ApiResponse<T>(
@@ -47,12 +49,24 @@ data class UIStateKatalog(
 
 private val FORMAT_TANGGAL = Regex("""\d{4}-\d{2}-\d{2}""")
 
+// true kalau tanggalnya nyata (bukan 2024-13-45) dan bukan di masa depan
+fun tanggalSah(tanggal: String): Boolean {
+    val t = tanggal.trim()
+    if (!FORMAT_TANGGAL.matches(t)) return false
+    val format = SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).apply { isLenient = false }
+    val dibaca = try {
+        format.parse(t)
+    } catch (_: Exception) {
+        null
+    } ?: return false
+    return !dibaca.after(Date())
+}
+
 fun DetailKatalog.isValid(): Boolean =
     nama.isNotBlank() &&
             jenis.isNotBlank() &&
             (harga.toIntOrNull() ?: 0) > 0 &&
-            (tanggalLahir.isBlank() || FORMAT_TANGGAL.matches(tanggalLahir.trim()))
-
+            (tanggalLahir.isBlank() || tanggalSah(tanggalLahir))
 fun DetailKatalog.toKatalog() = Katalog(
     id = id,
     nama = nama.trim(),
